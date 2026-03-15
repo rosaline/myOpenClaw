@@ -1,0 +1,182 @@
+/* pages/team/team.wxss */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.add-btn {
+  color: var(--accent);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.team-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  background: var(--surface);
+  border-radius: 20rpx;
+  border: 1rpx solid var(--border);
+}
+
+.team-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 20rpx;
+  background: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  margin-right: 24rpx;
+}
+
+.team-info {
+  flex: 1;
+}
+
+.team-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.team-meta {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.team-arrow {
+  font-size: 40rpx;
+  color: var(--text-secondary);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+/* Modal */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  width: 600rpx;
+  background: var(--primary);
+  border-radius: 24rpx;
+  padding: 40rpx;
+  border: 1rpx solid var(--border);
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.modal-form {
+  margin-bottom: 40rpx;
+}
+
+.modal-form .form-item {
+  margin-bottom: 32rpx;
+}
+
+.modal-form .form-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.member-input-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.member-input {
+  flex: 1;
+}
+
+.add-member-btn {
+  padding: 0 32rpx;
+  background: var(--accent);
+  color: #FFFFFF;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+}
+
+.member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.member-tag {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  background: var(--secondary);
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.member-tag .remove {
+  margin-left: 8rpx;
+  color: var(--accent);
+  font-size: 32rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}

@@ -1,0 +1,77 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 统计区 -->
+  <view class="stats-card">
+    <view class="stats-header">
+      <text class="stats-label">本月支出</text>
+      <text class="stats-trend {{monthStats.total > lastMonth ? 'up' : 'down'}}">
+        {{monthStats.total > lastMonth ? '↑' : '↓'}} {{Math.abs(monthStats.total - lastMonth) / lastMonth * 100 || 0}}%
+      </text>
+    </view>
+    <view class="stats-amount">
+      <text class="currency">¥</text>
+      <text class="amount">{{formatAmount(monthStats.total)}}</text>
+    </view>
+  </view>
+
+  <!-- 分类统计 -->
+  <view class="section">
+    <view class="section-title">分类统计</view>
+    <scroll-view class="category-scroll" scroll-x>
+      <view class="category-list">
+        <view 
+          class="category-item" 
+          wx:for="{{categories}}" 
+          wx:key="id"
+          style="background: {{item.color}}20; border-color: {{item.color}}40"
+        >
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-name">{{item.name}}</text>
+          <text class="category-amount">¥{{formatAmount(monthStats.categoryStats[item.id] || 0)}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 记账明细 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">记账明细</text>
+      <text class="section-count">{{expenses.length}} 笔</text>
+    </view>
+    
+    <view class="expense-list">
+      <view 
+        class="expense-item" 
+        wx:for="{{expenses}}" 
+        wx:key="id"
+        bindtap="editExpense"
+        data-id="{{item.id}}"
+      >
+        <view class="expense-icon" style="background: {{getCategory(item.category).color}}20">
+          {{getCategory(item.category).icon}}
+        </view>
+        <view class="expense-info">
+          <text class="expense-category">{{getCategory(item.category).name}}</text>
+          <text class="expense-note">{{item.note || '暂无备注'}}</text>
+          <text class="expense-date">{{formatDate(item.createTime)}}</text>
+        </view>
+        <view class="expense-right">
+          <text class="expense-amount">-¥{{formatAmount(item.amount)}}</text>
+          <text class="expense-payer">👤 {{item.payer}}</text>
+        </view>
+      </view>
+      
+      <view wx:if="{{expenses.length === 0}}" class="empty-state">
+        <text class="empty-icon">📝</text>
+        <text class="empty-text">还没有记账记录</text>
+        <text class="empty-hint">点击右下角按钮开始记账</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- FAB 记账按钮 -->
+  <view class="fab" bindtap="goToAdd">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

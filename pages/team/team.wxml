@@ -1,0 +1,80 @@
+<!-- pages/team/team.wxml -->
+<view class="container">
+  <!-- 团队列表 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">我的团队</text>
+      <text class="add-btn" bindtap="createTeam">+ 创建</text>
+    </view>
+    
+    <view class="team-list">
+      <view 
+        class="team-item" 
+        wx:for="{{teams}}" 
+        wx:key="id"
+        bindtap="showTeamDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="team-icon">{{item.icon || '💼'}}</view>
+        <view class="team-info">
+          <text class="team-name">{{item.name}}</text>
+          <text class="team-meta">{{item.members.length}}人 / {{item.expenseCount || 0}}笔</text>
+        </view>
+        <text class="team-arrow">›</text>
+      </view>
+      
+      <view wx:if="{{teams.length === 0}}" class="empty-state">
+        <text class="empty-icon">👥</text>
+        <text class="empty-text">还没有团队</text>
+        <text class="empty-hint">创建团队开始记账</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 创建团队弹窗 -->
+  <view wx:if="{{showCreateModal}}" class="modal-mask" bindtap="closeModal">
+    <view class="modal" catchtap="stopPropagation">
+      <view class="modal-title">创建团队</view>
+      
+      <view class="modal-form">
+        <view class="form-item">
+          <text class="form-label">团队名称</text>
+          <input 
+            class="input" 
+            placeholder="如：旅行基金" 
+            value="{{newTeamName}}"
+            bindinput="onTeamNameInput"
+          />
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">成员</text>
+          <view class="member-input-row">
+            <input 
+              class="input member-input" 
+              placeholder="输入成员名字" 
+              value="{{newMemberName}}"
+              bindinput="onMemberNameInput"
+            />
+            <button class="add-member-btn" bindtap="addMember">添加</button>
+          </view>
+          <view class="member-list">
+            <view 
+              wx:for="{{newMembers}}" 
+              wx:key="*this"
+              class="member-tag"
+            >
+              {{item}}
+              <text class="remove" bindtap="removeMember" data-member="{{item}}">×</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-actions">
+        <button class="btn btn-secondary" bindtap="closeModal">取消</button>
+        <button class="btn btn-primary" bindtap="confirmCreate">创建</button>
+      </view>
+    </view>
+  </view>
+</view>

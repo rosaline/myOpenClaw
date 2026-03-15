@@ -1,0 +1,143 @@
+<!-- pages/add/add.wxml -->
+<view class="container">
+  <!-- 金额输入区 -->
+  <view class="amount-section">
+    <text class="amount-label">金额</text>
+    <view class="amount-input-wrapper">
+      <text class="currency">¥</text>
+      <input 
+        class="amount-input" 
+        type="digit" 
+        value="{{amount}}"
+        bindinput="onAmountInput"
+        placeholder="0.00"
+        focus="{{amountFocused}}"
+      />
+    </view>
+  </view>
+
+  <!-- 语音/文字切换 -->
+  <view class="input-tabs">
+    <view 
+      class="tab {{inputMode === 'voice' ? 'active' : ''}}" 
+      bindtap="switchMode"
+      data-mode="voice"
+    >
+      🎤 语音记账
+    </view>
+    <view 
+      class="tab {{inputMode === 'text' ? 'active' : ''}}" 
+      bindtap="switchMode"
+      data-mode="text"
+    >
+      ✏️ 文字记账
+    </view>
+  </view>
+
+  <!-- 语音输入 -->
+  <view wx:if="{{inputMode === 'voice'}}" class="voice-section">
+    <view 
+      class="voice-btn {{recording ? 'recording' : ''}}" 
+      bindtap="toggleRecord"
+    >
+      <text class="voice-icon">{{recording ? '⏺️' : '🎤'}}</text>
+      <text class="voice-text">{{recording ? '松开结束' : '按住说话'}}</text>
+    </view>
+    <view wx:if="{{voiceText}}" class="voice-result">
+      <text class="voice-label">识别结果：</text>
+      <text class="voice-content">{{voiceText}}</text>
+    </view>
+  </view>
+
+  <!-- 文字输入表单 -->
+  <view wx:if="{{inputMode === 'text'}}" class="form-section">
+    <!-- 品类选择 -->
+    <view class="form-item">
+      <text class="form-label">品类</text>
+      <scroll-view class="category-grid" scroll-x>
+        <view class="category-options">
+          <view 
+            wx:for="{{categories}}" 
+            wx:key="id"
+            class="category-option {{category === item.id ? 'selected' : ''}}"
+            style="{{category === item.id ? 'border-color:' + item.color : ''}}"
+            bindtap="selectCategory"
+            data-id="{{item.id}}"
+          >
+            <text class="category-icon">{{item.icon}}</text>
+            <text class="category-name">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input 
+        class="input" 
+        placeholder="添加备注（可选）" 
+        value="{{note}}"
+        bindinput="onNoteInput"
+      />
+    </view>
+
+    <!-- 付款人 -->
+    <view class="form-item">
+      <text class="form-label">付款人</text>
+      <picker mode="selector" range="{{members}}" bindchange="onPayerChange">
+        <view class="picker">
+          {{payer || '请选择付款人'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 分账模式 -->
+    <view class="form-item">
+      <text class="form-label">分账</text>
+      <view class="split-options">
+        <view 
+          class="split-option {{splitType === 'equal' ? 'selected' : ''}}"
+          bindtap="selectSplitType"
+          data-type="equal"
+        >
+          👥 均分
+        </view>
+        <view 
+          class="split-option {{splitType === 'custom' ? 'selected' : ''}}"
+          bindtap="selectSplitType"
+          data-type="custom"
+        >
+          ✏️ 自定义
+        </view>
+      </view>
+    </view>
+
+    <!-- 分账人员选择 -->
+    <view wx:if="{{splitType === 'custom'}}" class="form-item">
+      <text class="form-label">分账人员</text>
+      <view class="member-options">
+        <view 
+          wx:for="{{members}}" 
+          wx:key="*this"
+          class="member-checkbox {{splitters.indexOf(item) > -1 ? 'selected' : ''}}"
+          bindtap="toggleSplitter"
+          data-member="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button 
+      class="btn btn-primary submit-btn" 
+      bindtap="submitExpense"
+      disabled="{{!canSubmit}}"
+    >
+      确认记账
+    </button>
+  </view>
+</view>
